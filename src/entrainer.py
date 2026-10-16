@@ -1,14 +1,11 @@
-import yaml, numpy as np, pandas as pd, joblib
-from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import FunctionTransformer
-from sklearn.linear_model import LogisticRegression
+import yaml, pandas as pd, joblib
+from sklearn.ensemble import RandomForestClassifier
 
-p = yaml.safe_load(open('params.yaml'))['defi']
+p = yaml.safe_load(open('params.yaml'))['entrainement']
 tr = pd.read_csv('data/prepare/train.csv')
 X, y = tr.drop(columns='fraude'), tr['fraude']
-prep = ColumnTransformer([('log', FunctionTransformer(np.log10), ['montant'])],
-                         remainder='passthrough')
-m = make_pipeline(prep, LogisticRegression(C=p['C'], max_iter=1000)).fit(X, y)
+m = RandomForestClassifier(n_estimators=p['n_estimators'],
+                           max_depth=p['max_depth'],
+                           random_state=42).fit(X, y)
 joblib.dump(m, 'models/model.pkl')
-print('entrainement defi : modele ecrit dans models/model.pkl')
+print('entrainement : modele ecrit dans models/model.pkl')
