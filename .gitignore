@@ -3,3 +3,11 @@ __pycache__/
 mlartifacts/
 mlflow.db
 data/gros.csv
+# --- ajouts pour la publication (TP 9 a 11) ---
+*.tar
+**/node_modules/
+**/.env
+**/certs/
+**/journaux/
+**/db.sqlite3
+**/__pycache__/
